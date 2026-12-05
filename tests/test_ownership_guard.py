@@ -1625,14 +1625,15 @@ class TestGatewayCapabilityBoundary(unittest.TestCase):
         # A role on Claude Code loads its deferred gateway tools through
         # ToolSearch; denying it strands the role. The exact names only.
         with tempfile.TemporaryDirectory() as temp_dir:
-            for tool_name in ("ToolSearch", "TodoWrite"):
+            for tool_name in ("ToolSearch", "TodoWrite", "SubagentHandback"):
                 result = run_hook_with_data(
                     {"agent_type": "founder-os:cfo", "cwd": str(REPO_ROOT),
                      "tool_name": tool_name, "tool_input": {}}, temp_dir)
                 self.assertEqual(result.stdout, "", tool_name)
             for tool_name in ("Bash", "WebFetch", "WebSearch", "Read",
                               "Write", "Task", "Agent", "toolsearch",
-                              "ToolSearchX", "mcp__other__ToolSearch"):
+                              "ToolSearchX", "mcp__other__ToolSearch",
+                              "subagenthandback", "SubagentHandbackX"):
                 self._deny_payload(run_hook_with_data(
                     {"agent_type": "founder-os:cfo", "cwd": str(REPO_ROOT),
                      "tool_name": tool_name, "tool_input": {}}, temp_dir))

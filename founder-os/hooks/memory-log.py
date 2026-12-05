@@ -35,13 +35,27 @@ LOG_HEADER = (
 
 
 def clean(s):
-    s = re.sub(r"[`*_>#]", "", s or "")
+    s = re.sub(r"[`*>#]", "", s or "")
     return re.sub(r"\s+", " ", s).replace("|", "/").strip()
 
 
 def field(text, name):
-    m_ = re.search(r"(?im)^[\s\-*`]*%s[`*]*\s*[:=-]\s*(.+)$" % name, text)
-    return clean(m_.group(1)) if m_ else ""
+    """The value of a result field, inline or on the first line under it.
+
+    Roles write `decision: x`, `**decision:** x`, `- `decision`: x` or a bold
+    label followed by a list; all four yield the first line of the value.
+    """
+    m_ = re.search(r"(?im)^[ \t\-*`]*%s[`*]*[ \t]*[:=][`*]*[ \t]*(.*)$" % name, text)
+    if not m_:
+        return ""
+    value = clean(m_.group(1))
+    if value:
+        return value
+    for line in text[m_.end():].splitlines():
+        line = clean(re.sub(r"^[ \t]*[-*]\s*", "", line))
+        if line:
+            return line
+    return ""
 
 
 def summarize(text):
