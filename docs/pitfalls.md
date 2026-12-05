@@ -19,7 +19,7 @@ makes. Project decisions behind several of them are in
 - **Looks like:** a hook that spawns a Python process on every tool call,
   including tools it has no opinion on.
 - **Why it is deliberate:** a known role may hold only the gateway tools and
-  `ToolSearch`/`TodoWrite`. The guard denies a role any tool it does not
+  `ToolSearch`/`TodoWrite`/`SubagentHandback`. The guard denies a role any tool it does not
   recognize ("A role holds only the gateway tools"), so a file tool a host adds
   later is denied instead of waved through. That only works if the guard sees
   every tool. The list matcher it replaced (`^(Read|Write|Edit|…|mcp__.*)$`)

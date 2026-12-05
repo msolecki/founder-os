@@ -61,8 +61,11 @@ OUTBOUND_TOOLS = frozenset({"Bash", "WebFetch", "WebSearch"})
 # Host-internal tools that touch no file, network or process. A role needs
 # ToolSearch to load its own deferred gateway tools on Claude Code — denying it
 # leaves the role holding tool names it can never call — and TodoWrite only
-# keeps the agent's own checklist. Exact names: anything else stays denied.
-ROLE_HARMLESS_TOOLS = frozenset({"ToolSearch", "TodoWrite"})
+# keeps the agent's own checklist. SubagentHandback is how a Claude Code
+# subagent returns its report to the main thread: denying it strands the
+# workflow result the main thread must verify. Exact names: anything else
+# stays denied.
+ROLE_HARMLESS_TOOLS = frozenset({"ToolSearch", "TodoWrite", "SubagentHandback"})
 # A role does not spawn subagents. One-level orchestration is the packaged
 # contract (`check_one_level_orchestration`) and no role's frontmatter lists
 # these, but the guard denies them anyway: a role that can spawn a subagent

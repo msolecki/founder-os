@@ -124,6 +124,15 @@ class LogTest(unittest.TestCase):
         self.assertIn("[client]", line)
         self.assertLessEqual(len(line), 280)
 
+    def test_bold_labels_with_the_value_on_the_next_line_are_read(self):
+        msg = ("**Workflow result**\n\n**decision:**\n- **Next deadline: 1 January 2027.** Brief written.\n\n"
+               "**gaps:**\n- No close in metrics.md\n\n**human_action:** Send the brief to your adviser\n")
+        self.s.hook("memory-log.py", {"agent_type": "founder-os:cfo", "last_assistant_message": msg})
+        line = self.last_line("cfo")
+        self.assertIn("decision: Next deadline: 1 January 2027. Brief written.", line)
+        self.assertIn("gaps: No close in metrics.md", line)
+        self.assertIn("human_action: Send the brief", line)
+
     def test_a_report_handed_back_by_tool_is_read_from_the_transcript(self):
         transcript = self.s.root / "agent.jsonl"
         report = "decision: would book if the takeaway is promised\ngaps: no lost-deal reasons\n"

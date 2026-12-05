@@ -9,6 +9,8 @@ All notable changes to Founder OS. Versions follow the plugin's
 
 **Three new roles: Legal Navigator, Tax Navigator, Client Voice.** The CFO still refuses tax and legal advice; the navigators now turn that refusal into something to act on: `legal-brief` and `tax-brief` write a brief for the lawyer or adviser into the new `drafts/legal/` and `drafts/tax/` (draft vocabulary, `## Sent` only from your report), built from dated facts with official sources and never as advice. They hold only gateway tools, like every role; their facts arrive at session start from role memory. `/facts-refresh` is the one place the web comes in, in the main thread, against the official sources of a jurisdiction pack (`references/memory/packs/pl` first), and it only proposes inbox notes. `client-voice` runs `buyer-test`: the ideal buyer's verdict on an offer, price or page, the objections that end the deal, and the smallest change that flips it; it owns no file, like the Board Member. The Chief of Staff routes to all three.
 
+**Roles can hand their report back again.** Claude Code 2.1.3xx returns a subagent's report through the `SubagentHandback` tool, and the guard denied it to every role, so a role's workflow result never reached the main thread. It is now on the guard's short list of host-internal tools a role may call, beside `ToolSearch` and `TodoWrite`.
+
 **Counts.** The package now ships 16 agents and 63 workflows (`memory-setup`, `memory-curate` and `facts-refresh` are standalone, like `setup-cadences`) and still runs 22 build-time checks. The guard knows the three new roles and still reads a tool's file arguments, never a shell command.
 
 ## 3.1.0 — 2026-10-25

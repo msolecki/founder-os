@@ -112,7 +112,8 @@ For a known packaged role, the guard:
    non-Founder-OS MCP tool under house rule 0;
 3. permits only the eight known local gateway actions plus the host-internal
    `ToolSearch` (which a role needs to load its deferred gateway tools on
-   Claude Code) and `TodoWrite`, and denies any other tool it does not
+   Claude Code), `TodoWrite`, and `SubagentHandback` (how a subagent returns
+   its report to the main thread), and denies any other tool it does not
    recognize;
 4. denies `open_role_session` to subagents so they cannot mint or elevate their
    own authority; and
