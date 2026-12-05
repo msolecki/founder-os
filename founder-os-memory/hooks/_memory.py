@@ -101,6 +101,19 @@ def read_input():
     return data if isinstance(data, dict) else {}
 
 
+def debug_dump(event, data):
+    """With FOUNDER_OS_MEMORY_DEBUG set to a folder, keep the raw hook input there."""
+    folder = os.environ.get("FOUNDER_OS_MEMORY_DEBUG")
+    if not folder:
+        return
+    try:
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        name = "%s-%s.json" % (event, data.get("agent_id") or "main")
+        (Path(folder) / name).write_text(json.dumps(data, indent=1), encoding="utf-8")
+    except (OSError, TypeError, ValueError):
+        pass
+
+
 def strip_frontmatter(text):
     if text.startswith("---\n"):
         end = text.find("\n---", 4)

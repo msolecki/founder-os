@@ -12,8 +12,10 @@ Only the log is written here. `memory.md` changes only through the
 believes.
 """
 import datetime
+import json
 import re
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,6 +60,62 @@ def summarize(text):
     return first[:160]
 
 
+def log_business(text, businesses):
+    """The business slug an agent put first in its own `## Log` line, if registered."""
+    m_ = re.search(r"(?im)^#+\s*log\s*$\n+\s*[-*]?\s*([A-Za-z0-9_-]+)\s*\|", text or "")
+    if m_ and m_.group(1) in businesses:
+        return m_.group(1)
+    return None
+
+
+def from_transcript(path):
+    """The agent's final report when the hook input carries none.
+
+    Some hosts deliver a subagent's report through a handback tool call rather
+    than a final text message; `last_assistant_message` is then empty. Read the
+    agent's own transcript: the last assistant text, or the `message` of the
+    last handback call, whichever came later.
+    """
+    last = ""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                try:
+                    item = json.loads(raw)
+                except ValueError:
+                    continue
+                if item.get("type") != "assistant":
+                    continue
+                content = (item.get("message") or {}).get("content")
+                if not isinstance(content, list):
+                    continue
+                for part in content:
+                    if part.get("type") == "text" and part.get("text", "").strip():
+                        last = part["text"]
+                    elif part.get("type") == "tool_use" and "handback" in str(part.get("name", "")).lower():
+                        msg = (part.get("input") or {}).get("message")
+                        if isinstance(msg, str) and msg.strip():
+                            last = msg
+    except OSError:
+        return ""
+    return last
+
+
+def final_message(data):
+    message = data.get("last_assistant_message") or ""
+    if message.strip():
+        return message
+    path = data.get("agent_transcript_path")
+    if not path:
+        return ""
+    for _ in range(6):  # the transcript can lag the hook by a moment
+        message = from_transcript(path)
+        if re.search(r"(?im)^(#+\s*log\s*$|[\s\-*`]*decision[`*]*\s*:)", message):
+            return message
+        time.sleep(0.5)
+    return message
+
+
 def append(path, line, role):
     path.parent.mkdir(parents=True, exist_ok=True)
     new = not path.exists()
@@ -71,6 +129,7 @@ def append(path, line, role):
 
 def main():
     data = m.read_input()
+    m.debug_dump("stop", data)
     cfg = m.load_config()
     if not cfg or not cfg.get("log_enabled", True):
         return 0
@@ -80,11 +139,11 @@ def main():
     rdir = m.role_dir(cfg, role)
     if not rdir.is_dir():  # the founder scaffolds roles with memory-setup
         return 0
-    message = data.get("last_assistant_message") or ""
+    message = final_message(data)
     if not message.strip():
         return 0
     businesses = m.load_businesses()
-    business = m.business_of(message, data.get("cwd"), businesses)
+    business = log_business(message, businesses) or m.business_of(message, data.get("cwd"), businesses)
     summary = m.redact(summarize(message), m.load_terms(cfg, businesses))
     summary = clean(summary)
     if not summary:

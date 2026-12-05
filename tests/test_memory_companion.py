@@ -126,6 +126,21 @@ class LogTest(unittest.TestCase):
         self.assertIn("2026-05-01", text)
         self.assertTrue(text.startswith("---\n"))
 
+    def test_report_delivered_by_handback_is_read_from_the_transcript(self):
+        transcript = Path(self.s.tmp.name) / "agent.jsonl"
+        report = "Verdict...\n\n## Log\nacme-studio | free call | would book | lesson: name the takeaway\n"
+        lines = [
+            {"type": "assistant", "message": {"content": [{"type": "text", "text": "Reading files."}]}},
+            {"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "name": "SubagentHandback", "input": {"message": report}}]}},
+        ]
+        transcript.write_text("\n".join(json.dumps(x) for x in lines) + "\n", encoding="utf-8")
+        (self.s.agents / "client-voice").mkdir()
+        self.s.run("memory_log.py", {"agent_type": "founder-os-memory:client-voice",
+                                     "agent_transcript_path": str(transcript)})
+        line = (self.s.agents / "client-voice" / "log.md").read_text(encoding="utf-8").splitlines()[-1]
+        self.assertIn("| acme-studio | client-voice | acme-studio / free call / would book", line)
+
     def test_no_folder_no_config_no_message_means_no_write(self):
         self.s.run("memory_log.py", {"agent_type": "founder-os:strategist", "last_assistant_message": "x"})
         self.assertFalse((self.s.agents / "strategist").exists())
