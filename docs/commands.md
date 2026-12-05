@@ -13,7 +13,7 @@ Tables below use the short workflow name as a label.
 
 Don't know which command? Ask the **chief-of-staff** — routing is its decision.
 
-This reference covers all 57 workflows shipped by the package.
+This reference covers all 63 workflows shipped by the package.
 
 > This page is the annotated, grouped reference. The **generated, always-current
 > catalogue** is [`founder-os/COMMANDS.md`](../founder-os/COMMANDS.md), derived
@@ -150,6 +150,21 @@ Scheduled by the `setup-cadences` skill; every one also works typed by hand. See
 | `/tool-stack-review` | Decide what is paid for and unused; hand over the cancel list. |
 | `/founder-os-feedback` | Compose a Founder OS bug report or workflow complaint locally and hand over a prefilled GitHub link to send yourself. |
 
+### legal-navigator — legal questions
+| Command | What it does |
+|---|---|
+| `/legal-brief` | Turn a decision with legal exposure into a lawyer-ready brief: rules touched with status and source, exemptions to confirm, claims to soften, closed questions, documents to attach. Never legal advice. |
+
+### tax-navigator — tax and contributions
+| Command | What it does |
+|---|---|
+| `/tax-brief` | Turn a decision with tax or social-security consequences into an adviser-ready brief, led by the next deadline. Never tax advice and never an amount to rely on. |
+
+### client-voice — the buyer's side of the table
+| Command | What it does |
+|---|---|
+| `/buyer-test` | Read an offer, price, page or proposal as the ideal buyer would: verdict, the objections that end the deal, and the smallest change that flips it. |
+
 ### portfolio-manager — across businesses *(multi-business only)*
 | Command | What it does |
 |---|---|
@@ -169,4 +184,7 @@ Cross-cutting; not tied to one agent's decision.
 | `/state-integrity` | Resolve every write against the ownership map before making it; refuse and hand off by name when the acting agent is not the owner. |
 | `/setup-cadences` | Turn the cadences into real scheduled jobs on the founder's machine — run once, after the first brief. *(standalone — run it yourself)* |
 | `/skill-forge` | Add a workflow, file, or role this package does not ship — or name the packaged agent that already owns the decision and refuse. Writes the local overlay in your workspace, never the packaged map. *(standalone — run it yourself)* |
+| `/memory-setup` | Connect the roles to your own Markdown vault so each keeps a profile, curated lessons and, for the navigators, dated facts. Opt-in; until it runs the memory hooks do nothing. See [`memory.md`](memory.md). *(standalone — run it yourself)* |
+| `/memory-curate` | Turn new session-log lines of each role into curated lessons in its `memory.md`, at most 150 lines. Weekly. *(standalone — run it yourself)* |
+| `/facts-refresh` | Re-check the navigators' legal and tax facts against the official sources of a jurisdiction pack and propose changes as inbox notes; never edits a fact. Monthly. *(standalone — run it yourself)* |
 | `/dashboard` | Render the workspace as one page — what the bets, pipeline, week, queue and close actually say right now, every number carrying the file it came from. A run that writes at all — not `--json`, and not refused — writes `facts.json` and the day's row of `snapshots.csv` into every readable active business's `_dashboard/`, and a `.gitignore` there only when that directory has none; `--out` moves the page alone, and is refused onto a path an agent owns or a file the run maintains. No agent may write the directory and nothing may cite it as evidence. Flags, exit codes, and what the directory holds: [`dashboard.md`](dashboard.md). *(standalone — run it yourself)* |

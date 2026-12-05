@@ -13,18 +13,18 @@ rest is detail.
 ## 1. You are the CEO. The agents are your exec team.
 
 Most AI setups hire you staff to do work. Founder OS is the org that holds you
-accountable for decisions. There are thirteen agents, and each one owns exactly
+accountable for decisions. There are sixteen agents, and each one owns exactly
 **one decision you keep postponing** — not a topic, a decision. The Strategist
 does not "help with strategy"; it decides *what bet the company makes this
 quarter and what it kills*. The CFO does not "do finance"; it decides *whether
 the company can afford something and whether it actually makes money*.
 
-Thirteen agents only works because each owns a decision no other agent can make.
+Sixteen agents only works because each owns a decision no other agent can make.
 That was the test every agent had to pass to ship, and the reason there are
-thirteen rather than a hundred and sixty-seven. A new agent that shares a
+sixteen rather than a hundred and sixty-seven. A new agent that shares a
 decision with an existing one is a merge, not an addition.
 
-The agents are **role definitions, invoked when needed** — not thirteen
+The agents are **role definitions, invoked when needed** — not sixteen
 autonomous processes running all day. A command invokes the role that owns its
 decision; a scheduled cadence invokes one at its configured time.
 

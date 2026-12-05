@@ -1,11 +1,11 @@
 ---
 name: skill-forge
-description: Add a workflow, file, or role this package does not ship — run when the founder's business needs something the thirteen agents have no lane for, and refuse when one of them already does
+description: Add a workflow, file, or role this package does not ship — run when the founder's business needs something the sixteen agents have no lane for, and refuse when one of them already does
 ---
 
 # Skill Forge
 
-Thirteen agents and fifty-seven workflows are the shape of a company of one in
+Sixteen agents and sixty-three workflows are the shape of a company of one in
 general. Nobody runs a company in general. Somewhere in this founder's week
 there is a recurring decision the package has no lane for — a licensing
 partner, a production rhythm, a regulator, a second product with its own
@@ -48,7 +48,7 @@ These come before the steps because refusing is most of this skill's job, and
 the first one is most of the refusing.
 
 **A decision a packaged agent already owns.** Name the agent, name the workflow,
-and stop. One agent, one decision, is the test all thirteen had to pass, and it
+and stop. One agent, one decision, is the test all sixteen had to pass, and it
 does not lapse because the founder is the author — a second `/pipeline-review`
 called `/local-deals` does not add a capability, it adds a second answer to a
 question that already had one, and the founder now has to remember which of the
@@ -87,14 +87,14 @@ beliefs matter.
    workflow whose decision cannot be stated cannot be refused either, which is
    how a skill ends up being run for anything vaguely nearby.
 
-3. **Run the one-decision test out loud.** Walk the thirteen agents and say
+3. **Run the one-decision test out loud.** Walk the sixteen agents and say
    which one is closest and why it is not this. If a packaged agent owns the
    decision, refuse (above). If a packaged agent owns the *lane* but has no
    workflow for this decision, that is the good case: the skill is local, the
    owner is packaged.
 
 4. **Pick the owner, and prefer a packaged agent.** A local agent is a real
-   addition to the org chart and needs the same justification the thirteen
+   addition to the org chart and needs the same justification the sixteen
    needed — one decision no other agent can make, an explicit `tools:`
    allowlist, four headings, and an entry in the overlay's `owns:` or a stated
    reason it owns nothing. Most local skills do not need one. If the founder

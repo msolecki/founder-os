@@ -10,7 +10,7 @@ last-verified: 2026-10-25
 Founder OS is for a solo service founder using
 [Claude Code](https://code.claude.com/docs). Describe one
 situation or run the `situation-review` workflow; it routes a source-linked decision into a
-local Markdown workspace. Behind that first path are **13 agents, 57 skills, 11
+local Markdown workspace. Behind that first path are **16 agents, 63 skills, 11
 optional cadences**, one owner per file, an authoritative local state gateway,
 and multi-business support when the core loop is already understood.
 
@@ -45,7 +45,7 @@ built to prevent.
 - **[`workspace-state.md`](workspace-state.md)** — every workspace file, its
   owner, its pinned sections, and how work moves through them. Includes the
   guided tour of the `studio-north` example.
-- **[`commands.md`](commands.md)** — all 57 skills grouped by the agent that
+- **[`commands.md`](commands.md)** — all 63 skills grouped by the agent that
   runs them, the system commands, and the cadence schedule.
 - **[`cadences.md`](cadences.md)** — how `setup-cadences` safely previews and
   installs local cron, launchd, or persistent user-systemd jobs.
@@ -58,6 +58,9 @@ built to prevent.
 - **[`data-integrity.md`](data-integrity.md)** — how outside claims are tiered
   before they enter a file, how entities are linked, and how the package learns
   your voice.
+- **[`memory.md`](memory.md)** — opt-in role memory in your own Markdown
+  vault: what each role remembers, what never crosses into it, and how the
+  Legal and Tax Navigators get dated facts without a web tool.
 - **[`troubleshooting.md`](troubleshooting.md)** — `founder-os-doctor`, stable
   gateway failures, host-hook boundaries, and the questions people actually ask.
 

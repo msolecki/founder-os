@@ -1,6 +1,6 @@
 # The Local Overlay
 
-Thirteen agents and fifty-seven skills are the shape of a company of one in
+Sixteen agents and sixty-three skills are the shape of a company of one in
 general. No founder runs a company in general. One of them has a licensing
 partner and needs `partners.md`; one runs a podcast and needs a workflow no
 consultant would ever want; one has a rhythm nobody upstream has heard of.
@@ -75,7 +75,7 @@ tool, or `Agent`.
 
 **This rule is a contract, not something the guard enforces for you.**
 `check_outbound` in `hooks/ownership-guard.py` denies the outbound tools to the
-*thirteen packaged roles*, and a local agent is by definition not one of them —
+*sixteen packaged roles*, and a local agent is by definition not one of them —
 `_role_of` returns None for it, the role lockdown never applies, and the guard
 reaches `check_outbound` at all only on the role path. A local agent that names
 `Bash` gets whatever the founder's own permission settings allow. The gateway

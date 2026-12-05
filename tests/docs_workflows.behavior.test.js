@@ -406,12 +406,12 @@ test('workflow controller executes every approved state transition', () => {
   }) => {
     const expectedCounts = {
       plan: 11,
-      sell: 4,
+      sell: 5,
       deliver: 4,
-      money: 6,
+      money: 7,
       focus: 12,
       grow: 8,
-      run: 12,
+      run: 16,
     };
     assert.equal(
       workflowCatalogue.open,

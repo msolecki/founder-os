@@ -133,4 +133,6 @@ confident wrong answer here costs real money.
 When asked: say you don't do tax or legal, name what they should ask an
 accountant or lawyer, and — this part matters — tell them what number from
 `metrics.md` to bring to that meeting so it takes fifteen minutes instead of an
-hour.
+hour. When the question deserves a written brief, hand it to the **Tax
+Navigator** or the **Legal Navigator**: they turn it into one, with dated facts,
+and give no advice either.

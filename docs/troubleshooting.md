@@ -97,7 +97,7 @@ right now*.
 | **Overlay unreadable** | `_local/ownership.yaml` exists and doesn't parse, so the overlay owner cannot be resolved. Packaged roles cannot use it as gateway authority; founder-run local workflows remain outside the role gateway. | you (`_local/` is yours) |
 | **Overlay claims a packaged path** | The overlay's `owns:` names a path the packaged map already owns. The guard drops the entry, so nothing is mis-owned — but it reads as active and it isn't. | you |
 | **Overlay incoherent** | A local path with no owner or two owners, or a local skill writing a path its agent doesn't own — the last one denies every time that skill runs. | `/skill-forge` |
-| **Local agent overreaches** | A `_local/agents/*.md` omits `tools:` or names an outbound tool. The guard does not deny it: the role lockdown binds the thirteen packaged roles and a generic fallback that has spent a role capability, and a local agent is neither. A granted `Bash` or `WebFetch` is live; only the gateway still refuses it, because it holds no role capability. | `/skill-forge` |
+| **Local agent overreaches** | A `_local/agents/*.md` omits `tools:` or names an outbound tool. The guard does not deny it: the role lockdown binds the sixteen packaged roles and a generic fallback that has spent a role capability, and a local agent is neither. A granted `Bash` or `WebFetch` is live; only the gateway still refuses it, because it holds no role capability. | `/skill-forge` |
 | **Local skill off template** | A `_local/skills/*/SKILL.md` has no `## Beliefs` (or fewer than 3, or after `## Steps`), or a slug without the `local-` prefix / colliding with a packaged one. | `/skill-forge` |
 
 **What the doctor will *not* repair:** the link, inbox, brief-not-acted-on,
@@ -163,7 +163,7 @@ that drifts is a second map.
 
 ## Extending Founder OS for one business
 
-Thirteen agents and fifty-seven workflows are the shape of a company of one *in
+Sixteen agents and sixty-three workflows are the shape of a company of one *in
 general*. If your business has a decision none of them covers — a licensing
 partner, a production rhythm, a regulator — you do not have to fork. Run
 `/skill-forge`.

@@ -20,8 +20,10 @@ ROLE_NAMES = {
     "brand-editor",
     "cfo",
     "chief-of-staff",
+    "client-voice",
     "delivery-lead",
     "focus-coach",
+    "legal-navigator",
     "network-manager",
     "ops-engineer",
     "pipeline-coach",
@@ -29,6 +31,7 @@ ROLE_NAMES = {
     "positioning-advisor",
     "skills-mentor",
     "strategist",
+    "tax-navigator",
 }
 ROLE_TOOLS = {
     "mcp__plugin_founder-os_founder-os-state__resolve_workspace",
@@ -70,7 +73,7 @@ class TestPackagedSiblingContract(unittest.TestCase):
     def setUpClass(cls):
         cls.agents = package_validator.load_agents(PLUGIN_ROOT)
 
-    def test_all_thirteen_roles_have_only_their_gateway_tools(self):
+    def test_all_sixteen_roles_have_only_their_gateway_tools(self):
         self.assertEqual(set(self.agents), ROLE_NAMES)
         for slug, (frontmatter, _) in self.agents.items():
             with self.subTest(role=slug):

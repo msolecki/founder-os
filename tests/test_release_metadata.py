@@ -198,8 +198,8 @@ class ReleaseMetadataContractTest(unittest.TestCase):
             "doctor": doctor_count,
         }
         self.assertEqual(counts, {
-            "agents": 13,
-            "skills": 57,
+            "agents": 16,
+            "skills": 63,
             "cadences": 11,
             "validator": 22,
             "doctor": 19,

@@ -1,16 +1,13 @@
-"""Shared helpers for the founder-os-memory hooks.
+"""Shared helpers for the role-memory hooks (memory-inject, memory-log, memory-guard).
 
-Python 3.9, standard library only, same floor as Founder OS itself.
+Python 3.9, standard library only, like every other hook here.
 
-The contract in one paragraph: a role's memory lives in the founder's own
-Markdown vault, under `<vault_root>/<agents_dir>/<role>/`. Founder OS keeps
-what is true about one business; the vault keeps how a role works and what it
-learned, across businesses. So nothing that identifies a client, a number or a
-person may cross from a session into the vault, and `redact()` is the only door.
-
-No config file means the founder never opted in: every hook is then a silent
-no-op, except the write guard, which still keeps this plugin's own agents out
-of everything but the inbox.
+The contract in one paragraph: the workspace keeps what is true about one
+business; the founder's own Markdown vault keeps how each role works and what
+it learned, under `<vault_root>/<agents_dir>/<role>/`. Memory is the one thing
+that crosses businesses, so nothing that identifies a client, an amount or a
+person may cross with it, and `redact()` is the only door. The crossing is
+opt-in: without `~/.founder-os/memory.json` every memory hook is a no-op.
 """
 import json
 import os
@@ -22,29 +19,25 @@ CONFIG_ENV = "FOUNDER_OS_MEMORY_CONFIG"
 DEFAULT_CONFIG = Path.home() / ".founder-os" / "memory.json"
 REGISTRY_ENV = "FOUNDER_OS_REGISTRY"
 DEFAULT_REGISTRY = Path.home() / ".founder-os" / "businesses.yaml"
+PACKAGE = Path(__file__).resolve().parents[1]
 
-# The thirteen packaged Founder OS roles, and this plugin's own agents.
-FOUNDER_OS_ROLES = frozenset({
-    "chief-of-staff", "strategist", "board-member", "cfo",
-    "positioning-advisor", "pipeline-coach", "network-manager",
-    "brand-editor", "delivery-lead", "ops-engineer", "focus-coach",
-    "skills-mentor", "portfolio-manager",
-})
-COMPANION_AGENTS = frozenset({"legal-navigator", "tax-navigator", "client-voice"})
-KNOWN_ROLES = FOUNDER_OS_ROLES | COMPANION_AGENTS
+# Roles that carry a facts/ folder: their facts reach them at session start,
+# because a role holds only gateway tools and cannot read the vault itself.
+FACT_ROLES = frozenset({"legal-navigator", "tax-navigator"})
 
 DEFAULTS = {
     "agents_dir": "AGENTS",
     "inbox_dir": "_inbox",
-    "inject_max_chars": 6000,
+    "profile_max_chars": 1500,
+    "memory_max_chars": 3500,
+    "facts_max_chars": 3500,
     "log_enabled": True,
-    "extra_roles": [],
     "redact_terms_file": "",
 }
 
 
 def load_config():
-    """Return the merged config dict, or None when the founder has not opted in."""
+    """The merged config, or None when the founder has not opted in."""
     path = Path(os.environ.get(CONFIG_ENV) or DEFAULT_CONFIG).expanduser()
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -58,27 +51,24 @@ def load_config():
     return cfg
 
 
+def package_roles():
+    """The packaged roles, read from agents/ so a new role needs no edit here."""
+    try:
+        return frozenset(p.stem for p in (PACKAGE / "agents").glob("*.md"))
+    except OSError:
+        return frozenset()
+
+
 def role_of(agent_type):
-    """`founder-os:cfo` -> `cfo`; `founder-os-memory:tax-navigator` -> `tax-navigator`."""
+    """`founder-os:cfo` -> `cfo`. Anything that is not a packaged role -> None."""
     if not agent_type or not isinstance(agent_type, str):
         return None
-    return agent_type.rsplit(":", 1)[-1].strip() or None
-
-
-def is_companion(agent_type):
-    return role_of(agent_type) in COMPANION_AGENTS
-
-
-def tracked_role(agent_type, cfg):
-    """The role whose memory this agent reads and writes, or None."""
-    role = role_of(agent_type)
-    if role is None:
+    namespace, separator, bare = agent_type.rpartition(":")
+    # Another plugin's `cfo` is a stranger, exactly as in ownership-guard.
+    if separator and namespace.casefold() != "founder-os":
         return None
-    extra = set(cfg.get("extra_roles") or [])
-    if role in KNOWN_ROLES or role in extra:
-        if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", role):
-            return role
-    return None
+    folded = {name.casefold(): name for name in package_roles()}
+    return folded.get(bare.strip().casefold())
 
 
 def agents_root(cfg):
@@ -87,10 +77,6 @@ def agents_root(cfg):
 
 def role_dir(cfg, role):
     return agents_root(cfg) / role
-
-
-def inbox_dir(cfg):
-    return cfg["vault_root"] / cfg["inbox_dir"]
 
 
 def read_input():
@@ -114,12 +100,18 @@ def debug_dump(event, data):
         pass
 
 
-def strip_frontmatter(text):
+def split_frontmatter(text):
+    """({key: value} for flat scalar keys, body) - enough for fact notes."""
+    meta = {}
     if text.startswith("---\n"):
         end = text.find("\n---", 4)
         if end != -1:
-            return text[end + 4:].lstrip("\n")
-    return text
+            for line in text[4:end].splitlines():
+                m = re.match(r"^([A-Za-z_-]+):\s*(.*)$", line)
+                if m:
+                    meta[m.group(1)] = m.group(2).strip().strip("'\"")
+            return meta, text[end + 4:].lstrip("\n")
+    return meta, text
 
 
 def inside(path, root):
@@ -132,13 +124,13 @@ def inside(path, root):
     return p == r or r in p.parents
 
 
-# ---------- the business registry (read-only, tiny YAML subset) ----------
+# ---------- the business registry (read-only, two keys) ----------
 
 def load_businesses():
-    """{slug: home_path} from ~/.founder-os/businesses.yaml; {} when absent.
+    """{slug: home} from ~/.founder-os/businesses.yaml; {} when absent or unread.
 
-    Founder OS owns that file and its parser; this reads only the two keys it
-    needs, so a format it does not recognise yields {} rather than an error.
+    The package parser owns that file; this reads only `businesses:` -> slug ->
+    `home:`, so a shape it does not recognise yields {} rather than an error.
     """
     path = Path(os.environ.get(REGISTRY_ENV) or DEFAULT_REGISTRY).expanduser()
     try:
@@ -190,12 +182,11 @@ _PATTERNS = [
 
 
 def load_terms(cfg, businesses):
-    """Client names from every workspace's clients/ files, plus the founder's list."""
+    """Client names: every file under each workspace's clients/, plus the founder's list."""
     terms = set()
     for home in businesses.values():
-        cdir = Path(home) / "clients"
         try:
-            for p in cdir.iterdir():
+            for p in (Path(home) / "clients").iterdir():
                 stem = p.stem.strip()
                 if stem and not stem.startswith(("_", ".")) and len(stem) >= 3:
                     terms.add(stem.replace("-", " "))
