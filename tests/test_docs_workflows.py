@@ -69,12 +69,12 @@ SECTION = HTML[SECTION_START:HTML.index("</section>", SECTION_START)]
 
 EXPECTED_ENTRIES = {
     "plan": (11, "Set direction"),
-    "sell": (4, "Move a deal"),
+    "sell": (5, "Move a deal"),
     "deliver": (4, "Deliver well"),
-    "money": (6, "Know the numbers"),
+    "money": (7, "Know the numbers"),
     "focus": (12, "Protect focus"),
     "grow": (8, "Grow deliberately"),
-    "run": (12, "Run operations"),
+    "run": (16, "Run operations"),
 }
 
 class DocumentContractParser(HTMLParser):
@@ -431,7 +431,7 @@ class WorkflowLibraryContractTest(unittest.TestCase):
         groups = re.findall(
                 r'<details class="workflow-group"[^>]*data-category="([^"]+)"'
                 r'[^>]*>(.*?)</details>', SECTION, re.S)
-        self.assertEqual(len(groups), 14)
+        self.assertEqual(len(groups), 17)
         for category, body in groups:
             counts[category] += body.count('class="workflow-item"')
         self.assertEqual(dict(counts), {
@@ -966,7 +966,7 @@ class ActivationCopyContractTest(unittest.TestCase):
             with self.subTest(document=document[:24]):
                 outcome = document.index("Know what matters today")
                 agent_markers = [
-                    position for marker in ("13 agents", "thirteen agents")
+                    position for marker in ("16 agents", "sixteen agents")
                     if (position := document.lower().find(marker)) >= 0
                 ]
                 self.assertTrue(agent_markers)

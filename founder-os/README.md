@@ -19,9 +19,9 @@ actions**
 
 Most AI setups hire you staff. This one is the org that holds you accountable.
 
-You are the Founder. These thirteen agents are your exec team, and each one owns
+You are the Founder. These sixteen agents are your exec team, and each one owns
 exactly one decision you keep postponing. Run one business or several — each
-business is its own workspace, and the thirteenth agent exists to rank between
+business is its own workspace, and one agent exists only to rank between
 them.
 
 **Founder OS is free and MIT-licensed.** It runs inside your existing Claude
@@ -29,7 +29,7 @@ Code environment and adds no account or subscription of its own.
 
 [Getting started](../docs/getting-started.md) ·
 [Example workspace](../examples/studio-north/README.md) ·
-[All 57 workflows](COMMANDS.md) ·
+[All 63 workflows](COMMANDS.md) ·
 [Report an issue](https://github.com/msolecki/founder-os/issues)
 
 ## Before you install
@@ -41,7 +41,7 @@ Code environment and adds no account or subscription of its own.
 | PyYAML *(development only)* | Runs the full package validator; installed runtime readers remain dependency-light. |
 | A user scheduler *(optional)* | `launchd`, user `systemd`, or cron runs cadences. Manual workflows need none. |
 
-The agents are specialized roles invoked when needed, not thirteen autonomous
+The agents are specialized roles invoked when needed, not sixteen autonomous
 processes running all day. Eleven cadences can optionally run on a local
 schedule; the rest run when you call them or when the Chief of Staff routes a
 question.
@@ -141,8 +141,8 @@ remain governed by that environment's data-handling terms.
 
 | Content | Count |
 |---------|-------|
-| Agents  | 13    |
-| Skills  | 57    |
+| Agents  | 16    |
+| Skills  | 63    |
 | Cadences | 11   |
 
 The full catalogue — every skill, its agent, and its schedule — is
@@ -188,8 +188,8 @@ and lists the ones that never ran. `/founder-os-doctor` explains it on request.
 | Ops Engineer | What to automate vs. tolerate |
 | Portfolio Manager | How your hours and cash split across businesses (multi-business installs) |
 
-Thirteen agents only works if each owns a decision no other agent can make. That
-was the test every agent had to pass to ship — and the reason there are thirteen
+Sixteen agents only works if each owns a decision no other agent can make. That
+was the test every agent had to pass to ship — and the reason there are sixteen
 of them rather than a hundred and sixty-seven.
 
 They are role definitions, not always-on workers. A command invokes the role

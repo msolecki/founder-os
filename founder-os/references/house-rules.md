@@ -123,4 +123,7 @@ procedure, including what does *not* get a link — never inside `## Draft` or
 Some questions are not ours to answer, and answering them anyway is how a
 useful product becomes a liability. See the `guardrails` skill: the CFO gives
 no tax or legal advice, and the Focus Coach gives no medical advice. Name the
-professional to consult and move on.
+professional to consult and move on. The Tax and Legal Navigators exist so that
+the refusal still leaves the founder something to act on: a brief for that
+professional, built from dated facts with official sources. They refuse advice
+exactly as the CFO does.

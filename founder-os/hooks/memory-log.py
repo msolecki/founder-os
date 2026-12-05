@@ -4,7 +4,7 @@
 Line shape: `YYYY-MM-DD | business | role | summary`. The summary is the
 agent's own `## Log` line when it wrote one, otherwise the decision and gaps
 fields of a Founder OS workflow result, otherwise its first sentence. Every
-summary goes through `_memory.redact()` before it touches the disk, and the
+summary goes through `memory_lib.redact()` before it touches the disk, and the
 line never carries more than 280 characters.
 
 Only the log is written here. `memory.md` changes only through the
@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import _memory as m  # noqa: E402
+import memory_lib as m  # noqa: E402
 
 try:
     import fcntl
@@ -133,7 +133,7 @@ def main():
     cfg = m.load_config()
     if not cfg or not cfg.get("log_enabled", True):
         return 0
-    role = m.tracked_role(data.get("agent_type"), cfg)
+    role = m.role_of(data.get("agent_type"))
     if not role:
         return 0
     rdir = m.role_dir(cfg, role)

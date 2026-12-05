@@ -2,8 +2,10 @@ agent board-member
 agent brand-editor
 agent cfo
 agent chief-of-staff
+agent client-voice
 agent delivery-lead
 agent focus-coach
+agent legal-navigator
 agent network-manager
 agent ops-engineer
 agent pipeline-coach
@@ -11,10 +13,17 @@ agent portfolio-manager
 agent positioning-advisor
 agent skills-mentor
 agent strategist
+agent tax-navigator
 hook PreToolUse
 hook SessionStart
 hook Stop
+hook SubagentStart
+hook SubagentStop
 hook-script decision-nudge.py
+hook-script memory-guard.py
+hook-script memory-inject.py
+hook-script memory-log.py
+hook-script memory_lib.py
 hook-script ownership-guard.py
 hook-script session-context.py
 hook-script version-notice.py
@@ -24,6 +33,7 @@ skill assumption-audit
 skill audience-research
 skill automation-audit
 skill bet-sizing
+skill buyer-test
 skill calendar-audit
 skill capacity-check
 skill capture
@@ -37,6 +47,7 @@ skill decision-log
 skill delivery-retro
 skill energy-audit
 skill experiment
+skill facts-refresh
 skill follow-up-sweep
 skill founder-os-doctor
 skill founder-os-feedback
@@ -46,6 +57,9 @@ skill icp-definition
 skill ingestion-gate
 skill kill-or-continue
 skill learning-plan
+skill legal-brief
+skill memory-curate
+skill memory-setup
 skill monthly-review
 skill offer-design
 skill outreach-draft
@@ -70,6 +84,7 @@ skill skill-forge
 skill skill-gap
 skill state-integrity
 skill strategic-evaluation
+skill tax-brief
 skill tool-stack-review
 skill triage
 skill voice-capture

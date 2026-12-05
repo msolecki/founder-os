@@ -79,6 +79,14 @@ Decides what deserves the founder's attention right now and which specialist han
 | `/triage` | Take the founder's pile of unsorted obligations, keep one, cost the rest, and route them by name — run when they arrive with five things and no idea which matters |
 | `/queue` | Hold the founder's live obligations with a cap, an expiry and one owner — run whenever a cadence produces work that would otherwise live in a paragraph nobody reopens |
 
+### client-voice
+
+Decides whether a buyer from the ideal client profile would buy this as described, and what would stop them. Use before a launch, a price or package change, an offer page, a proposal or an onboarding change. Speaks as the buyer, from the workspace's own evidence.
+
+| Command | What it does |
+|---|---|
+| `/buyer-test` | Read an offer, price, page, proposal or onboarding change as the ideal buyer would and return a verdict, the objections that end the deal, and the smallest change that flips it - run before it ships |
+
 ### delivery-lead
 
 Decides whether the company can take work on and whether what it ships is good enough. Use for capacity checks, scope creep, client health, and delivery retros.
@@ -99,6 +107,14 @@ Decides what goes in the calendar and what comes out. Use for the week plan, cal
 | `/week-plan` | Turn this quarter's bets into blocks with dates — run every Monday before the week fills itself |
 | `/calendar-audit` | Diff where the week actually went against where it was planned — run every Friday, and whenever the founder claims they have no time |
 | `/energy-audit` | Read the calendar record for when the founder's output is good and when it isn't — run monthly, once the ledger has enough weeks to mean something |
+
+### legal-navigator
+
+Decides which legal questions a decision raises, which of them only a lawyer can answer, and what to bring the lawyer. Use for contracts, terms, personal data, AI rules, accessibility and consumer law, and before a public claim ships. Gives sourced facts and a brief, never legal advice.
+
+| Command | What it does |
+|---|---|
+| `/legal-brief` | Turn a decision with legal exposure into a lawyer-ready brief - rules touched, exemptions, claims to soften, questions and documents - run before a contract, terms, data, AI or claim change ships, never as legal advice |
 
 ### network-manager
 
@@ -169,6 +185,14 @@ Decides what bet the company makes this quarter and what it kills. Use for quart
 | `/experiment` | Open a test with a threshold written before the result exists, and close it on its judgment date with a verdict that leaves the file — run when the founder asks how they will know something worked |
 | `/annual-review` | Read twelve months of decisions back and score the judgment rather than the outcome — run once a year, from decisions/ and nothing else |
 
+### tax-navigator
+
+Decides which tax and social-security obligations and deadlines a decision touches, and what to bring the tax adviser. Use for invoicing a new kind of client, e-invoicing, VAT, a change of tax or legal form, contributions and filing dates. Gives sourced facts and a brief, never tax advice.
+
+| Command | What it does |
+|---|---|
+| `/tax-brief` | Turn a decision with tax or social-security consequences into an adviser-ready brief - obligations, deadlines, unknowns and questions - run before invoicing a new kind of client, changing tax or legal form, or near a threshold, never as tax advice |
+
 ## System commands
 
 Cross-cutting; not tied to one agent's decision.
@@ -182,5 +206,5 @@ Cross-cutting; not tied to one agent's decision.
 | `/guardrails` | Enforce the hard refusals every agent obeys — nothing outbound and nothing paid, ever; tax, legal, and medical questions get escalated to a real professional, never answered |
 | `/ingestion-gate` | Tier every claim arriving from outside the workspace — fact, validate, or disregard — before it enters a canonical file, and stamp its speaker and date inline in the line that carries it |
 | `/setup-cadences` | Turn the cadences into real scheduled jobs on the founder's own machine — run once, after their first brief, so the package stops waiting to be opened *(standalone — run it yourself)* |
-| `/skill-forge` | Add a workflow, file, or role this package does not ship — run when the founder's business needs something the thirteen agents have no lane for, and refuse when one of them already does *(standalone — run it yourself)* |
+| `/skill-forge` | Add a workflow, file, or role this package does not ship — run when the founder's business needs something the sixteen agents have no lane for, and refuse when one of them already does *(standalone — run it yourself)* |
 | `/state-integrity` | Resolve every workspace write against the ownership map before making it — refuse and hand off by name when the acting agent is not the owner |

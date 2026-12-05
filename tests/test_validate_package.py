@@ -980,7 +980,7 @@ class TestDocsFrontmatter(ValidatorTestCase):
 
 class TestRealPackage(unittest.TestCase):
     def test_shipped_package_passes_every_check(self):
-        """The '13 agents, 57 skills, 0 errors' acceptance line, executable.
+        """The '16 agents, 63 skills, 0 errors' acceptance line, executable.
 
         Every other test here validates a synthetic fixture; this is the only
         one that would catch a regression in the package actually shipped.
@@ -988,8 +988,8 @@ class TestRealPackage(unittest.TestCase):
         real = Path(__file__).resolve().parents[1] / "founder-os"
         agents, errs = V.run_checks(real)
         self.assertEqual(errs, [])
-        self.assertEqual(len(agents), 13)
-        self.assertEqual(len(list((real / "skills").glob("*/SKILL.md"))), 57)
+        self.assertEqual(len(agents), 16)
+        self.assertEqual(len(list((real / "skills").glob("*/SKILL.md"))), 63)
 
     def test_every_counted_page_exists(self):
         """A moved page would otherwise be skipped by the count check."""

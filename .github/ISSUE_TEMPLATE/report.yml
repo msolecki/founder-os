@@ -39,6 +39,7 @@ body:
         - audience-research
         - automation-audit
         - bet-sizing
+        - buyer-test
         - calendar-audit
         - capacity-check
         - capture
@@ -52,6 +53,7 @@ body:
         - delivery-retro
         - energy-audit
         - experiment
+        - facts-refresh
         - follow-up-sweep
         - founder-os-doctor
         - founder-os-feedback
@@ -61,6 +63,9 @@ body:
         - ingestion-gate
         - kill-or-continue
         - learning-plan
+        - legal-brief
+        - memory-curate
+        - memory-setup
         - monthly-review
         - offer-design
         - outreach-draft
@@ -85,6 +90,7 @@ body:
         - skill-gap
         - state-integrity
         - strategic-evaluation
+        - tax-brief
         - tool-stack-review
         - triage
         - voice-capture

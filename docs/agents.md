@@ -7,8 +7,8 @@ last-verified: 2026-10-16
 
 # The agents
 
-Thirteen agents. Each owns **one decision no other agent can make** — that is the
-test every one had to pass to ship. Twelve live inside a business; the
+Sixteen agents. Each owns **one decision no other agent can make** — that is the
+test every one had to pass to ship. Fifteen live inside a business; the
 **Portfolio Manager** ranks *between* businesses and exists only on a
 multi-business install.
 
@@ -37,7 +37,7 @@ Manager routing relationships remain explicit without becoming nested edges:
 
 | Manager | May request as a sibling |
 |---|---|
-| Chief of Staff | all 12 other agents |
+| Chief of Staff | all 15 other agents |
 | Positioning Advisor | Pipeline Coach, Brand Editor, Network Manager |
 | Delivery Lead | CFO, Ops Engineer |
 | Focus Coach | Skills Mentor |
@@ -47,7 +47,7 @@ bounded state through `founder-os-state`; any attempted persistence has no
 owner match and fails closed. A board that can quietly edit the company's state,
 or that agrees with the CEO, is decoration.
 
-## The thirteen
+## The sixteen
 
 Each agent below lists the decision it owns, the workspace files it may write
 (from [`ownership.yaml`](../founder-os/references/ownership.yaml)), and its role
@@ -110,8 +110,9 @@ from the lists below for brevity. Full command descriptions are in [`commands.md
 - **Owns:** `metrics.md`.
 - **Skills:** `revenue-review`, `signal-check`, `runway-forecast`,
   `profitability-analysis`, `rate-raise`.
-- **Refuses:** tax and legal advice. Names the professional and what number to
-  bring them.
+- **Refuses:** tax and legal advice. Hands the question to the **Tax
+  Navigator** or **Legal Navigator**, who prepare the brief for the
+  professional.
 
 ### Focus Coach
 - **Decides:** what goes in the calendar, and what comes out.
@@ -143,6 +144,32 @@ from the lists below for brevity. Full command descriptions are in [`commands.md
 - **Owns:** `systems.md`.
 - **Skills:** `automation-audit`, `tool-stack-review`, `founder-os-feedback`.
 
+### Legal Navigator
+- **Decides:** which legal questions a decision raises, which of them only a
+  lawyer can answer, and what to bring the lawyer.
+- **Owns:** `drafts/legal/`.
+- **Skills:** `legal-brief`.
+- **Refuses:** legal advice. It names rules, exemptions and questions, each
+  from a dated fact with its official source, and the founder sends the brief.
+- **Notes:** its facts reach it at session start from role memory
+  ([`memory.md`](memory.md)); it holds no web tool.
+
+### Tax Navigator
+- **Decides:** which tax and social-security obligations and deadlines a
+  decision touches, and what to bring the tax adviser.
+- **Owns:** `drafts/tax/`.
+- **Skills:** `tax-brief`.
+- **Refuses:** tax advice and any tax or contribution amount the founder would
+  rely on. It leads every brief with the next deadline.
+- **Notes:** facts as for the Legal Navigator.
+
+### Client Voice
+- **Decides:** whether a buyer from the ideal client profile would buy this as
+  described, and what would stop them.
+- **Owns:** nothing. Like the Board Member it advises; the owner of the offer
+  decides.
+- **Skills:** `buyer-test`.
+
 ### Portfolio Manager *(multi-business only)*
 - **Decides:** how the founder's hours and cash split across businesses.
 - **Owns:** `portfolio.md` (in the dedicated portfolio workspace, not in any
@@ -155,7 +182,7 @@ from the lists below for brevity. Full command descriptions are in [`commands.md
 
 ## Why "owning nothing" is a decision, not an omission
 
-The Board Member owns no files on purpose: a board advises. Every other agent
+The Board Member and the Client Voice own no files on purpose: they advise. Every other agent
 owns something precisely because the alternative failed — an agent with a
 scheduled task and nowhere to write, or an audit with no baseline to compare
 against, is a bug. If a future agent owns nothing, it must be able to say why, as
