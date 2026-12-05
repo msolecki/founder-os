@@ -129,6 +129,15 @@ the source date without inventing a freshness label.
 4. Run `/weekly-review` before Friday's memory becomes the record.
 5. Ask the **Chief of Staff** to route an uncategorized decision.
 
+## Optional: role memory
+
+Every role session starts cold. The companion plugin
+[`founder-os-memory`](founder-os-memory/README.md) keeps each role's profile and
+curated lessons in your own Markdown vault (Obsidian or any folder) and adds
+legal, tax and client-voice navigators. Founder OS works the same without it.
+Install with `/plugin install founder-os-memory@founder-os`, then run
+`/founder-os-memory:memory-setup`.
+
 ## Update, repair, or uninstall
 
 Update with `/plugin marketplace update founder-os`, then
@@ -217,6 +226,8 @@ founder-os/                       # the plugin (what gets installed)
                                   # thresholds.yaml, ingestion-gate, linking,
                                   # multi-business
   images/                         # org chart (mermaid + png)
+founder-os-memory/                # optional companion plugin: role memory in your vault,
+                                  # legal, tax and client-voice navigators
 scripts/validate_package.py       # build-time validator (22 checks)
 scripts/generate_commands.py      # derives COMMANDS.md from the package; CI checks it
 tests/                            # validator mutations + hook subprocess + registry roots
