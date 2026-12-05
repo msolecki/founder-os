@@ -80,7 +80,7 @@ jobs:
       # --strict fails on unknown or misspelled manifest keys and on any warning.
       - name: claude plugin validate
         run: |
-          for d in . founder-os; do
+          for d in . founder-os founder-os-memory; do
             claude plugin validate "$d" --strict
           done
       - name: Install gitleaks

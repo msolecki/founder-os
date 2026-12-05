@@ -1,0 +1,72 @@
+# Poland: topics the navigators track and the only sources facts-refresh may
+# verify them against. Sources, not facts: facts live in the founder's vault,
+# each with its own date, and are re-checked here before they are trusted.
+jurisdiction: pl
+language: pl
+topics:
+  - id: ksef
+    agent: tax-navigator
+    title: National e-invoicing system (KSeF), stages, offline mode, penalties
+    sources:
+      - https://ksef.podatki.gov.pl/
+      - https://www.podatki.gov.pl/
+  - id: vat
+    agent: tax-navigator
+    title: VAT registration and exemption, JPK_V7 filing, cross-border services, OSS
+    sources:
+      - https://www.podatki.gov.pl/
+      - https://isap.sejm.gov.pl/
+  - id: income-tax-forms
+    agent: tax-navigator
+    title: Sole trader tax forms (scale, flat, lump-sum rates), CIT and the Estonian CIT
+    sources:
+      - https://www.podatki.gov.pl/
+      - https://isap.sejm.gov.pl/
+  - id: social-contributions
+    agent: tax-navigator
+    title: ZUS contribution bases, preferential schemes, health contribution
+    sources:
+      - https://www.zus.pl/
+      - https://www.gov.pl/web/rodzina
+  - id: tax-calendar
+    agent: tax-navigator
+    title: Filing and payment deadlines
+    sources:
+      - https://www.podatki.gov.pl/
+      - https://www.zus.pl/
+  - id: gdpr
+    agent: legal-navigator
+    title: Personal data (GDPR/RODO), supervisory authority guidance and decisions
+    sources:
+      - https://uodo.gov.pl/
+      - https://eur-lex.europa.eu/
+  - id: ai-act
+    agent: legal-navigator
+    title: EU AI Act and its amendments, national AI systems act and supervisory authority
+    sources:
+      - https://eur-lex.europa.eu/
+      - https://eli.gov.pl/
+      - https://www.gov.pl/web/cyfryzacja
+  - id: accessibility
+    agent: legal-navigator
+    title: Accessibility of products and services (Polish Accessibility Act, EAA)
+    sources:
+      - https://www.gov.pl/web/dostepnosc-cyfrowa
+      - https://eli.gov.pl/
+  - id: consumer
+    agent: legal-navigator
+    title: Consumer rights, sole traders treated as consumers, Omnibus price and review rules
+    sources:
+      - https://uokik.gov.pl/
+      - https://isap.sejm.gov.pl/
+  - id: e-services
+    agent: legal-navigator
+    title: Electronic services act, terms of service and cookie consent
+    sources:
+      - https://isap.sejm.gov.pl/
+      - https://uodo.gov.pl/
+  - id: contracts-ip
+    agent: legal-navigator
+    title: B2B and IT contracts, copyright transfer and licences
+    sources:
+      - https://isap.sejm.gov.pl/

@@ -13,6 +13,14 @@
       "author": {
         "name": "Mateusz Solecki"
       }
+    },
+    {
+      "name": "founder-os-memory",
+      "source": "./founder-os-memory",
+      "description": "Give Founder OS roles a memory that outlives the session: role lessons kept in your own Markdown vault, plus legal, tax and client-voice navigators.",
+      "author": {
+        "name": "Mateusz Solecki"
+      }
     }
   ]
 }
