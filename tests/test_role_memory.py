@@ -152,6 +152,11 @@ class LogTest(unittest.TestCase):
         text = (self.s.agents / "tax-navigator" / "log.md").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("---\n"))
         self.assertIn("2026-05-01", text)
+        # The vault garden requires created/updated/project on every note.
+        head = text.split("\n---\n", 1)[0]
+        self.assertRegex(head, r"(?m)^created: \d{4}-\d{2}-\d{2}$")
+        self.assertRegex(head, r"(?m)^updated: \d{4}-\d{2}-\d{2}$")
+        self.assertRegex(head, r"(?m)^project:$")
 
     def test_no_folder_no_config_no_message_no_stranger_means_no_write(self):
         self.s.hook("memory-log.py", {"agent_type": "founder-os:strategist", "last_assistant_message": "x"})
