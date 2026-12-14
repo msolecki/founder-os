@@ -70,7 +70,7 @@ directory by `tests/test_feedback_channels.py` for the same reason.
 The build checks structure; review holds the bar. The four that matter:
 
 1. **One agent = one decision no other agent can make.** That is the test
-   every existing agent had to pass, and the reason there are thirteen rather
+   every existing agent had to pass, and the reason there are sixteen rather
    than a hundred and sixty-seven. A new agent that shares a decision with an
    existing one is a merge, not an addition.
 2. **Beliefs must be contestable.** Every role skill states at least three
