@@ -28,7 +28,8 @@ except ImportError:  # Windows: append without a lock
 
 MAX_LEN = 280
 LOG_HEADER = (
-    "---\ntype: reference\nstatus: active\ntags: [agents, log]\n"
+    "---\ntype: reference\nstatus: active\ncreated: {date}\nupdated: {date}\nproject:\n"
+    "tags: [agents, log]\n"
     "summary: Session log of the {role} role, one redacted line per session.\n"
     "---\n# {role} - session log\n\n"
 )
@@ -137,7 +138,7 @@ def append(path, line, role):
         if fcntl:
             fcntl.flock(fh, fcntl.LOCK_EX)
         if new:
-            fh.write(LOG_HEADER.format(role=role))
+            fh.write(LOG_HEADER.format(role=role, date=datetime.date.today().isoformat()))
         fh.write(line + "\n")
 
 
