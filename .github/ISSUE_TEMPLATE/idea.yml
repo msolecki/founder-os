@@ -9,10 +9,10 @@ body:
         One field below is required and it is the one that decides whether this
         gets built: **which decision does it improve?**
 
-        Founder OS is thirteen agents because each one owns exactly one decision
+        Founder OS is sixteen agents because each one owns exactly one decision
         no other agent can make. An idea with no decision attached is a feature,
         and a backlog of features with no decisions behind them is how a
-        thirteen-agent package becomes a hundred-and-sixty-seven-agent package
+        sixteen-agent package becomes a hundred-and-sixty-seven-agent package
         that nobody can route inside.
   - type: textarea
     id: decision

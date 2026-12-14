@@ -20,7 +20,7 @@ cancels, or publishes; the founder remains the CEO.
 actions**
 
 It is a plugin for [Claude Code](https://code.claude.com/docs) for a company of
-one — or a founder running several. Behind the daily decision are **13 agents, 57
+one — or a founder running several. Behind the daily decision are **16 agents, 63
 skills, 11 scheduled cadences** and one Markdown workspace per business. The
 roles own separate decisions; a local state gateway keeps their state from
 silently crossing those boundaries.
@@ -30,7 +30,7 @@ environment and adds no account or subscription of its own.
 
 [Getting started](docs/getting-started.md) ·
 [Example workspace](examples/studio-north/README.md) ·
-[All 57 workflows](founder-os/COMMANDS.md) ·
+[All 63 workflows](founder-os/COMMANDS.md) ·
 [Product philosophy](founder-os/README.md) ·
 [Feedback](https://github.com/msolecki/founder-os/issues/new/choose)
 
@@ -53,7 +53,7 @@ Before installing:
 | PyYAML *(development only)* | Runs the full package validator; installed runtime parsers remain dependency-light. |
 | A user scheduler *(optional)* | `launchd`, user `systemd`, or cron runs cadences. Manual workflows need none. |
 
-The 13 agents are specialized roles invoked when needed, not 13 autonomous
+The 16 agents are specialized roles invoked when needed, not 16 autonomous
 processes running all day. Founder OS knows only what is recorded in its local
 Markdown workspace or supplied in the current session; it does not
 automatically sync a calendar, CRM, inbox, or bank account. Workspace files stay
@@ -129,6 +129,15 @@ the source date without inventing a freshness label.
 4. Run `/weekly-review` before Friday's memory becomes the record.
 5. Ask the **Chief of Staff** to route an uncategorized decision.
 
+## Optional: role memory
+
+Every role session starts cold. Run `/founder-os:memory-setup` once and each
+role keeps a profile and curated lessons in your own Markdown vault (Obsidian or
+any folder), handed back to it at the start of every session; the Legal and Tax
+Navigators also work from dated facts with official sources. Memory holds how
+roles work, never a client, an amount or a person. Until you opt in, the memory
+hooks do nothing. See [`docs/memory.md`](docs/memory.md).
+
 ## Update, repair, or uninstall
 
 Update with `/plugin marketplace update founder-os`, then
@@ -144,8 +153,8 @@ The full recovery branches are in
 
 | Piece | Where | What it does |
 |---|---|---|
-| Agents | `founder-os/agents/*.md` | 13 role definitions. Every role exposes the same bounded state-gateway tool surface and four mandated headings. |
-| Skills | `founder-os/skills/*/SKILL.md` | 57 procedures. Role skills follow `references/skill-template.md` exactly; each declares its writes in `metadata.writes`. |
+| Agents | `founder-os/agents/*.md` | 16 role definitions. Every role exposes the same bounded state-gateway tool surface and four mandated headings. |
+| Skills | `founder-os/skills/*/SKILL.md` | 63 procedures. Role skills follow `references/skill-template.md` exactly; each declares its writes in `metadata.writes`. |
 | Ownership map | `founder-os/references/ownership.yaml` | The single source of truth: `workspace_files:` (the expected inventory; init scaffolds the Chief of Staff's entries, each other owner creates its own on first write), `owns:` (one owner per file), `sections:` (the headings each file may contain). |
 | State gateway | `founder-os/mcp/` | The local `founder-os-state` stdio server. A role capability binds one role, workspace, workflow, and run; reads are bounded and writes are owner-checked, hash-guarded, structure-validated, atomic, and fail closed. |
 | Host guard | `founder-os/hooks/ownership-guard.py` | Defense in depth. Reads the Claude Code `agent_type`, denies role direct-file/outbound access and unknown MCP, and permits only capability-consistent calls to the local gateway. |
@@ -202,13 +211,15 @@ founder-os/                       # the plugin (what gets installed)
   .claude-plugin/plugin.json
   README.md                       # the product: org, philosophy, refusals
   COMMANDS.md                     # generated catalogue: every command, owner, schedule
-  agents/           (13)
-  skills/           (57)
+  agents/           (16)
+  skills/           (63)
   mcp/                            # one eight-tool local state gateway
   scripts/cadence_manager.py      # safe scheduler preview/snapshot/apply
   scripts/dashboard/              # the /dashboard renderer (reads state, writes _dashboard/)
   scripts/skill_usage.py          # read-only per-workflow usage from local history
-  hooks/                          # guard, session context, version notice, Stop nudge
+  scripts/memory_scaffold.py      # memory-setup: vault folders for role memory, never overwrites
+  hooks/                          # guard, session context, version notice, Stop nudge,
+                                  # role memory (inject, log, memory guard)
   output-styles/                  # founder-brief
   SURFACE.txt                     # every public name; the validator diffs it
   references/                     # guidance.md (injected into every session;
@@ -235,7 +246,7 @@ are in [`docs/backlog.md`](docs/backlog.md).
 
 ```bash
 pip install pyyaml
-python3 scripts/validate_package.py founder-os   # expect: 13 agent(s), 57 skill(s), 0 error(s)
+python3 scripts/validate_package.py founder-os   # expect: 16 agent(s), 63 skill(s), 0 error(s)
 python3 scripts/generate_commands.py founder-os  # regenerate COMMANDS.md (CI checks it)
 python3 scripts/smoke_installed_copy.py          # clean installed-copy lifecycle
 python3 -m unittest discover -s tests            # expect: OK

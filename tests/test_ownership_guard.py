@@ -463,7 +463,7 @@ class TestDerivedFilesAreParsedByThePackageParser(unittest.TestCase):
 class TestDerivedFilesAreNotWritable(unittest.TestCase):
     """A derived path is denied to the agents that reach the ownership map.
 
-    The thirteen roles never reach it — `main` denies them every direct file
+    The packaged roles never reach it — `main` denies them every direct file
     tool first — so a role payload can say nothing about `derived_files:`. The
     branch that consults the map is the non-role one: a reviewer, an Explore
     pass, another plugin's agent. Every test here drives that branch against a
@@ -1625,14 +1625,15 @@ class TestGatewayCapabilityBoundary(unittest.TestCase):
         # A role on Claude Code loads its deferred gateway tools through
         # ToolSearch; denying it strands the role. The exact names only.
         with tempfile.TemporaryDirectory() as temp_dir:
-            for tool_name in ("ToolSearch", "TodoWrite"):
+            for tool_name in ("ToolSearch", "TodoWrite", "SubagentHandback"):
                 result = run_hook_with_data(
                     {"agent_type": "founder-os:cfo", "cwd": str(REPO_ROOT),
                      "tool_name": tool_name, "tool_input": {}}, temp_dir)
                 self.assertEqual(result.stdout, "", tool_name)
             for tool_name in ("Bash", "WebFetch", "WebSearch", "Read",
                               "Write", "Task", "Agent", "toolsearch",
-                              "ToolSearchX", "mcp__other__ToolSearch"):
+                              "ToolSearchX", "mcp__other__ToolSearch",
+                              "subagenthandback", "SubagentHandbackX"):
                 self._deny_payload(run_hook_with_data(
                     {"agent_type": "founder-os:cfo", "cwd": str(REPO_ROOT),
                      "tool_name": tool_name, "tool_input": {}}, temp_dir))

@@ -10,7 +10,7 @@ local gateway calls are recognized explicitly — under the packaged name
 own role session, and every role-bound call must carry a live capability whose
 role agrees with a native role identity.
 
-A subagent that is *not* one of the thirteen roles — a reviewer, an Explore
+A subagent that is *not* one of the sixteen roles — a reviewer, an Explore
 pass, another plugin's agent — is not governed by the gateway lockdown. It is
 bound by four checks: no write under ``_local/``, no write under a path the
 map lists in ``derived_files:``, no write to a file the ownership map gives
@@ -47,9 +47,9 @@ import time
 
 ROLE_NAMES = frozenset({
     "board-member", "brand-editor", "cfo", "chief-of-staff",
-    "delivery-lead", "focus-coach", "network-manager", "ops-engineer",
-    "pipeline-coach", "portfolio-manager", "positioning-advisor",
-    "skills-mentor", "strategist",
+    "client-voice", "delivery-lead", "focus-coach", "legal-navigator",
+    "network-manager", "ops-engineer", "pipeline-coach", "portfolio-manager",
+    "positioning-advisor", "skills-mentor", "strategist", "tax-navigator",
 })
 GENERIC_AGENT_TYPES = frozenset({"default", "general-purpose"})
 GATEWAY_TOOLS = frozenset({
@@ -61,8 +61,11 @@ OUTBOUND_TOOLS = frozenset({"Bash", "WebFetch", "WebSearch"})
 # Host-internal tools that touch no file, network or process. A role needs
 # ToolSearch to load its own deferred gateway tools on Claude Code — denying it
 # leaves the role holding tool names it can never call — and TodoWrite only
-# keeps the agent's own checklist. Exact names: anything else stays denied.
-ROLE_HARMLESS_TOOLS = frozenset({"ToolSearch", "TodoWrite"})
+# keeps the agent's own checklist. SubagentHandback is how a Claude Code
+# subagent returns its report to the main thread: denying it strands the
+# workflow result the main thread must verify. Exact names: anything else
+# stays denied.
+ROLE_HARMLESS_TOOLS = frozenset({"ToolSearch", "TodoWrite", "SubagentHandback"})
 # A role does not spawn subagents. One-level orchestration is the packaged
 # contract (`check_one_level_orchestration`) and no role's frontmatter lists
 # these, but the guard denies them anyway: a role that can spawn a subagent
@@ -648,7 +651,7 @@ def check_gateway(agent_type, role, tool_name, tool_input, data=None):
     """Authorize only the capability-consistent local gateway surface.
 
     ``role`` is the normalized bare role name (`_role_of`), or None when the
-    caller is not one of the thirteen roles. ``data`` is the hook payload: a
+    caller is not one of the sixteen roles. ``data`` is the hook payload: a
     generic fallback that spends a capability is bound to its role through the
     identity it carries (`_bind_generic_role`).
     """
@@ -828,7 +831,7 @@ def check_derived(agent_type, rel, derived):
     `check_ownership` runs this check on both sides of the `owns:` bail, so a
     document that keeps `derived_files:` and loses `owns:` still denies here.
 
-    The thirteen roles never reach here; they are denied every direct file tool
+    The sixteen roles never reach here; they are denied every direct file tool
     earlier, in `main`. This closes the branch that governs everyone else.
 
     It closes it exactly as far as the hook can see, which is a path a tool
@@ -1067,7 +1070,7 @@ def main():
 
     role = _role_of(agent_type)
     if role is None:
-        # Not one of the thirteen decision roles: a reviewer, an Explore pass,
+        # Not one of the sixteen decision roles: a reviewer, an Explore pass,
         # another plugin's agent. The gateway lockdown is not for them — only
         # the overlay and the ownership map are.
         if MCP_TOOL.match(tool_name):

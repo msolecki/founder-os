@@ -16,7 +16,11 @@ UNIVERSAL_SKILLS = {"guardrails", "state-integrity", "ingestion-gate",
 # rule of its own. Not by the ownership baseline: an unowned path is *allowed*
 # there, which is why the deny has to be written down the way `_local/`'s is.
 # It covers the file-writing tools the guard inspects, never a shell command.
-STANDALONE_SKILLS = {"setup-cadences", "skill-forge", "dashboard"}
+# memory-setup, memory-curate and facts-refresh write the founder's own vault
+# and ~/.founder-os/memory.json, outside every workspace, and facts-refresh
+# reads the web: no role may hold either, so they run in the main thread.
+STANDALONE_SKILLS = {"setup-cadences", "skill-forge", "dashboard",
+                     "memory-setup", "memory-curate", "facts-refresh"}
 
 
 def parse_frontmatter(path):

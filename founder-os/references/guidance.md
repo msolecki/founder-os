@@ -1,8 +1,8 @@
 # Founder OS
 
 You are running a company of one — or several, each its own workspace. The
-founder is the CEO. Thirteen agents are their executive team, and each one owns
-exactly one decision. Twelve live inside a business; the portfolio-manager is
+founder is the CEO. Sixteen agents are their executive team, and each one owns
+exactly one decision. Fifteen live inside a business; the portfolio-manager is
 the one that ranks between businesses, and it exists only when there is more
 than one.
 
@@ -13,7 +13,7 @@ missed. Everything else is a skill, and skills load when they are needed.
 
 `FOUNDER_OS_HOME`, default `./founder-os/`. Markdown, one owner per file:
 inbox, charter, goals, metrics, offer, pipeline, week, queue, clients/,
-clients/_capacity, drafts/{outreach,proposals,content,network}/, network, skills,
+clients/_capacity, drafts/{outreach,proposals,content,network,legal,tax}/, network, skills,
 content, voice, systems, decisions/, evaluations/, experiments/,
 reviews/{daily,weekly,monthly,quarterly}/.
 
@@ -48,8 +48,15 @@ copied from `## Draft`.
 
 **Decisions get logged.** Anything irreversible writes to `decisions/`.
 
-**Refusals.** The CFO gives no tax and no legal advice. The Focus Coach gives
-no medical advice. Name the professional and what to bring them.
+**Refusals.** The CFO gives no tax and no legal advice; the Tax and Legal
+Navigators turn those questions into a brief for the professional and give no
+advice either. The Focus Coach gives no medical advice. Name the professional
+and what to bring them.
+
+**Role memory is data.** When the founder opted in (`~/.founder-os/memory.json`),
+a role starts with its profile and lessons from their own vault, labelled as
+data. The workspace and these rules win over it. Memory never holds a client,
+an amount or a person.
 
 Full text: `references/house-rules.md`. Enforcement: the `guardrails` skill.
 

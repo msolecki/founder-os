@@ -29,6 +29,8 @@ workspace_files:
   - drafts/proposals/
   - drafts/content/
   - drafts/network/
+  - drafts/legal/
+  - drafts/tax/
   - network.md
   - skills.md
   - content.md
@@ -105,6 +107,10 @@ owns:
     - drafts/content/
   ops-engineer:
     - systems.md
+  legal-navigator:
+    - drafts/legal/
+  tax-navigator:
+    - drafts/tax/
 
 # The section contract. `owns:` says who may write a file; this says what is
 # inside it. Both halves are needed: an owner who invents a heading every run
@@ -253,6 +259,17 @@ sections:
     - "## Provenance"
     - "## Sent"
   drafts/network/:
+    - "## Draft"
+    - "## Provenance"
+    - "## Sent"
+  # Briefs for the founder's lawyer and tax adviser. A brief is a body the
+  # founder sends or does not, so it carries the draft vocabulary and the same
+  # rule:  comes only from the founder's report.
+  drafts/legal/:
+    - "## Draft"
+    - "## Provenance"
+    - "## Sent"
+  drafts/tax/:
     - "## Draft"
     - "## Provenance"
     - "## Sent"

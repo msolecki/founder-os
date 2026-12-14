@@ -59,6 +59,8 @@ map does not own.
 | `voice.md` | brand-editor | `## Samples`, `## Tells`, `## Never`, `## Register` |
 | `drafts/content/` | brand-editor | `## Draft`, `## Provenance`, `## Sent` |
 | `systems.md` | ops-engineer | `## Stack`, `## Automation decisions` |
+| `drafts/legal/` | legal-navigator | `## Draft`, `## Provenance`, `## Sent` |
+| `drafts/tax/` | tax-navigator | `## Draft`, `## Provenance`, `## Sent` |
 | `portfolio.md` *(portfolio workspace)* | portfolio-manager | `## Businesses`, `## Allocation`, `## Starving`, `## Review` |
 
 Directory paths (`clients/`, `decisions/`, `reviews/*/`, `drafts/*/`) hold one
@@ -104,7 +106,7 @@ grows is a to-do list, and you already have one of those.
 Every taken item carries `from: <file> <date>` (the proposal it came from) so
 tomorrow's brief can see a proposal was already answered and leave it alone.
 
-### `drafts/{outreach,proposals,content,network}/` — bodies, and what was sent
+### `drafts/{outreach,proposals,content,network,legal,tax}/` — bodies, and what was sent
 
 Each draft file has `## Draft` (the body the founder is about to send),
 `## Provenance` (where its claims came from, the founder-only reader), and

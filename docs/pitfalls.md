@@ -19,7 +19,7 @@ makes. Project decisions behind several of them are in
 - **Looks like:** a hook that spawns a Python process on every tool call,
   including tools it has no opinion on.
 - **Why it is deliberate:** a known role may hold only the gateway tools and
-  `ToolSearch`/`TodoWrite`. The guard denies a role any tool it does not
+  `ToolSearch`/`TodoWrite`/`SubagentHandback`. The guard denies a role any tool it does not
   recognize ("A role holds only the gateway tools"), so a file tool a host adds
   later is denied instead of waved through. That only works if the guard sees
   every tool. The list matcher it replaced (`^(Read|Write|Edit|…|mcp__.*)$`)
@@ -50,7 +50,7 @@ makes. Project decisions behind several of them are in
   input that is not JSON or not an object, a call with no subagent identity
   (the founder's own main thread), and an unexpected exception all allow, so a
   hook bug never blocks the founder. Once a call is identified as one of the
-  thirteen roles, the posture flips: a present but invalid `agent_type` is
+  sixteen roles, the posture flips: a present but invalid `agent_type` is
   denied, a tool the guard does not recognize is denied, and a generic agent
   bound to a role whose binding cannot be persisted or read is denied
   (`_bind_generic_role`). The module docstring says it: "defense in depth, not

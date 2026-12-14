@@ -105,21 +105,23 @@ founder os/                     ← repo root (marketplace + source)
 │   ├── .mcp.json                    ← Claude local state-gateway adapter
 │   ├── COMMANDS.md             ← GENERATED catalogue (do not hand-edit)
 │   ├── README.md               ← product philosophy
-│   ├── agents/*.md             ← 13 agents (role definitions)
-│   ├── skills/<name>/SKILL.md  ← 57 skills (workflows)
+│   ├── agents/*.md             ← 16 agents (role definitions)
+│   ├── skills/<name>/SKILL.md  ← 63 skills (workflows)
 │   ├── SURFACE.txt             ← every public name; the validator diffs it
 │   ├── hooks/                  ← session-context.py, ownership-guard.py,
 │   │                             version-notice.py, decision-nudge.py,
-│   │                             hooks.json
+│   │                             memory-inject.py, memory-log.py,
+│   │                             memory-guard.py, memory_lib.py, hooks.json
 │   ├── output-styles/          ← founder-brief
 │   ├── mcp/                    ← eight-tool local state gateway
 │   ├── scripts/cadence_manager.py ← safe local scheduler manager
 │   ├── scripts/dashboard/      ← the `/dashboard` renderer (package)
 │   ├── scripts/skill_usage.py  ← read-only per-workflow usage from local history
+│   ├── scripts/memory_scaffold.py ← vault folders for role memory (memory-setup)
 │   ├── references/             ← guidance.md (injected into every session),
 │   │                             house-rules, ownership.yaml, thresholds.yaml,
 │   │                             linking, orchestration, multi-business,
-│   │                             skill-template
+│   │                             skill-template, memory/ (templates, packs)
 │   └── images/                 ← org chart, etc.
 ├── scripts/
 │   ├── validate_package.py     ← build-time validator (the bar for structure)
@@ -191,13 +193,16 @@ Three kinds of skill:
 
 ### Hooks — the runtime layer
 
-`hooks/hooks.json` wires four Python hooks:
+`hooks/hooks.json` wires seven Python hooks:
 
 | Event | Hook | What it does |
 |---|---|---|
 | `SessionStart` (startup/resume/clear/compact) | `session-context.py` | Injects `founder-os/references/guidance.md` into the session as additional context. This is how the house rules and state map are present in every session. |
 | `SessionStart` (startup only) | `version-notice.py` | Shows one line after an install or an update, with a link to the changelog. Nothing reaches the network. `FOUNDER_OS_NOTICES=off` turns it off. |
-| `PreToolUse` on every tool | `ownership-guard.py` | Denies known roles every tool but the gateway (and the harmless `ToolSearch` and `TodoWrite`), denies self-elevation, and checks gateway capabilities against native role identity. A generic fallback (`general-purpose`, `default`) gets the same lockdown from its first gateway call that spends a role capability (`docs/enforcement.md`). |
+| `PreToolUse` on every tool | `ownership-guard.py` | Denies known roles every tool but the gateway (and the harmless `ToolSearch`, `TodoWrite` and `SubagentHandback`), denies self-elevation, and checks gateway capabilities against native role identity. A generic fallback (`general-purpose`, `default`) gets the same lockdown from its first gateway call that spends a role capability (`docs/enforcement.md`). |
+| `PreToolUse` on file writes | `memory-guard.py` | Denies every subagent a write under the vault's role-memory folder, so a role cannot rewrite its own memory mid-session. Does nothing until the founder opts in with `memory-setup`. |
+| `SubagentStart` | `memory-inject.py` | Hands a packaged role its profile, curated lessons and, for the navigators, dated facts from the founder's vault, labelled as data, under 9,000 characters. Silent without `~/.founder-os/memory.json`. See [`memory.md`](memory.md). |
+| `SubagentStop` | `memory-log.py` | Appends one redacted line per role session to the role's `log.md` in the vault: e-mails, amounts, phone numbers, URLs, secrets and every client file name are removed first. |
 | `Stop` | `decision-nudge.py` | Once per session, after `FOUNDER_OS_STOP_NUDGE_MIN` tool calls (default 30) in a session that used Founder OS, asks the agent to offer `decision-log` for irreversible decisions and `capture` for loose items. Each Stop resumes the transcript scan from a per-session `stop-nudge/<session>.scan` state under the plugin data directory, dropped once the session is nudged; state older than 8 days is swept at most once a day. `FOUNDER_OS_STOP_NUDGE=off` turns it off. |
 
 The gateway and guard are covered in full in
