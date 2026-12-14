@@ -110,7 +110,7 @@ class TestTheWriteGuardReadsTheSameKey(unittest.TestCase):
     def _run_hook(self, rel):
         """The real hook, as the runtime runs it: JSON in, deny on stdout.
 
-        A non-role `agent_type` on purpose — the thirteen roles are denied
+        A non-role `agent_type` on purpose — the packaged roles are denied
         every direct file tool before the map is consulted, so a role payload
         would pass whether `derived_files:` were wired in or not.
         """

@@ -463,7 +463,7 @@ class TestDerivedFilesAreParsedByThePackageParser(unittest.TestCase):
 class TestDerivedFilesAreNotWritable(unittest.TestCase):
     """A derived path is denied to the agents that reach the ownership map.
 
-    The thirteen roles never reach it — `main` denies them every direct file
+    The packaged roles never reach it — `main` denies them every direct file
     tool first — so a role payload can say nothing about `derived_files:`. The
     branch that consults the map is the non-role one: a reviewer, an Explore
     pass, another plugin's agent. Every test here drives that branch against a

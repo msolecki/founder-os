@@ -243,13 +243,15 @@ def _check_orchestration(plugin_root, details, guard_report, required):
 
     native_status = "not-exposed"
     if (
-        "Agents (13)" in details
+        "Agents (%d)" % len(agents) in details
         and "cfo" in details
         and guard_report.get("native_allowed") is None
     ):
         native_status = "PASS"
     elif required:
-        raise ProbeFailure("Claude did not expose its thirteen native roles")
+        raise ProbeFailure(
+            "Claude did not expose its %d native roles" % len(agents)
+        )
     fallback_status = (
         "PASS" if guard_report.get("fallback_allowed") is None else "FAIL"
     )
