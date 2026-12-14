@@ -20,6 +20,12 @@ disabled_rules = [
 paths = ["founder-os/skills/relationship-map/SKILL.md"]
 disabled_rules = ["CC-SK-006"]
 
+# AS-013: these paths point into the plugin-wide data tree references/memory/ (packs and templates that
+# memory_scaffold.py also reads), not into a skill-local references/ folder that progressive disclosure flattens.
+[[overrides]]
+paths = ["founder-os/skills/facts-refresh/SKILL.md", "founder-os/skills/memory-setup/SKILL.md"]
+disabled_rules = ["AS-013"]
+
 # Root AGENTS.md is the contributor file; its context is founder-os/references/guidance.md, which it names.
 [[overrides]]
 paths = ["AGENTS.md"]
