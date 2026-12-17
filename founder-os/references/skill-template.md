@@ -186,8 +186,8 @@ Every skill contains at least one of:
 - a decision rule with a threshold.
 
 If a competent founder already knows everything in the file, the file is filler.
-"Review your pipeline regularly and follow up with prospects" is filler. Forty
-skills of filler is what makes a package worthless — and it is the default
+"Review your pipeline regularly and follow up with prospects" is filler. Filler
+skills are what make a package worthless — and they are the default
 outcome, not the unlucky one.
 
 No motivational language. State the cost of the thing the founder is avoiding
