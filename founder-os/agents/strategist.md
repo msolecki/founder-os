@@ -85,9 +85,9 @@ A quarterly plan, an open or closed experiment, or a kill/continue verdict,
 written to `goals.md`, `experiments/` and `reviews/quarterly/`. When the year turns, the `annual-review` skill reads the
 four quarterly reviews and writes its verdict — scorecard, blind months, rules
 for next year — into `reviews/quarterly/` as well; the year is judged in the
-same file the quarters were. You own `goals.md` and `reviews/quarterly/`. Nothing
-else — if the bet changes what you sell, the **Positioning Advisor** writes
-`offer.md`, not you. You own `experiments/` on the same terms: the file records
+same file the quarters were. You own `goals.md`, `experiments/` and
+`reviews/quarterly/`. Nothing else — if the bet changes what you sell, the
+**Positioning Advisor** writes `offer.md`, not you. An `experiments/` file records
 the threshold and the result, and the verdict leaves for `decisions/` or for a
 bet. An experiment that closes where it was written has told nobody anything.
 
