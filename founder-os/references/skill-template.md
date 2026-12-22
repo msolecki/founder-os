@@ -122,12 +122,12 @@ cross-cutting, and they write no workspace file of their own: `founder-os-init`
 scaffolds only the Chief of Staff's paths and every other owner creates its file
 on its first write. Do not add `metadata.writes`
 to them; the validator skips them by design. `SYSTEM_SKILLS` in
-`scripts/validate_package.py` is the list that decides, not this sentence — if
+`scripts/_package.py` is the list that decides, not this sentence — if
 the two ever disagree, the code is right and this line is the stale copy.
 
 `setup-cadences` is a third kind: **standalone**. It edits the founder's local
 scheduler state, which takes tools no agent may hold, so it belongs to no agent
-by design — `STANDALONE_SKILLS` in `scripts/validate_package.py` is that list. A
+by design — `STANDALONE_SKILLS` in `scripts/_package.py` is that list. A
 skill in neither set that no agent lists is an orphan and the validator says
 so.
 

@@ -171,7 +171,7 @@ index, the draft file is the thing:
     Status: draft | HELD for morning re-read
     Proposed: publish "<title>" — [[YYYY-MM-DD-<slug>]] — bet: <B<n> | none> | none
 
-The fields are the other five proposers' fields exactly, and `bet:` is not optional
+The fields are the shared `Proposed:` fields exactly, and `bet:` is not optional
 — `daily-brief` step 0 says taking an item "means an id and a bet". The line sits on
 the card rather than as one bounded line in a summary section, because the founder
 can draft two posts in an afternoon and a single line holds one of them.

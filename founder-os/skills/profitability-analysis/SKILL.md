@@ -129,8 +129,9 @@ silently implies an after-tax number is worse than no number.
 
 Nor legal. Whether a client can be dropped mid-contract, what notice is owed,
 what the termination clause actually permits: a lawyer reads that, not you. Name
-the clause that concerns you, say a lawyer should read it, and log the concern in
-`decisions/`.
+the clause that concerns you, say a lawyer should read it, and return a
+`/decision-log` request to the **Chief of Staff**, who owns `decisions/`,
+carrying the concern.
 
 Do not print an aggregate margin as a summary line. Somebody will quote it, and
 the entire finding dies the moment they do.

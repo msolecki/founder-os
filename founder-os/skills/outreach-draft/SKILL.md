@@ -165,7 +165,7 @@ Record it in `pipeline.md` under the prospect's entry in `## Live`:
     Touch: <n> | Last reply: <YYYY-MM-DD | none>
     Proposed: send the outreach to <Prospect> — [[YYYY-MM-DD-<prospect-slug>]] — bet: <B<n> | none> | none
 
-**The fields are the other five proposers' fields exactly** —
+**The fields are the shared `Proposed:` fields exactly** —
 `Proposed: <item> — bet: <B<n> | none> | none`, as `pipeline-review`,
 `revenue-review`, `content-plan`, `quarterly-planning` and `follow-up-sweep` all
 emit it. `bet:` is not optional: `daily-brief` step 0 says taking an item "means an
@@ -173,8 +173,8 @@ id and a bet", and a proposal that arrives without one makes the brief work it o
 at 08:00 from a file it opened for one section.
 
 **The line is per-deal, under the prospect, and that is the one deliberate
-departure.** The other five are scheduled cadences: each runs once per period and
-writes its proposals in a single pass, so a bounded block in a summary section
+departure.** The scheduled cadences each run once per period and
+write their proposals in a single pass, so a bounded block in a summary section
 survives the period intact — however many lines the pass emits. You are
 on-demand and repeatable: the founder can run you at 10:00 for Anna and at 14:00
 for Kowalski, and a summary block rewritten per run holds only the last run. The second write would silently drop the first — Anna's

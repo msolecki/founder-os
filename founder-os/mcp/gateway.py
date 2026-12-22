@@ -93,7 +93,7 @@ class Gateway:
         },
         {
             "name": "read_reference",
-            "description": "Read a workspace reference through a capability.",
+            "description": "Read one packaged plugin file the role is entitled to (its agent file, the active workflow's SKILL.md, a references/ file or the plugin manifest) through a capability.",
             "inputSchema": {
                 "type": "object",
                 "properties": {

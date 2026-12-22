@@ -207,7 +207,7 @@ obligation the Chief of Staff can hold:
 
     Proposed: send the proposal to <Client> — [[YYYY-MM-DD-<client-slug>]] — bet: <B<n> | none> | none
 
-The fields are the other five proposers' fields exactly, and `bet:` is not
+The fields are the shared `Proposed:` fields exactly, and `bet:` is not
 optional — `daily-brief` step 0 says taking an item "means an id and a bet". The
 line sits per-deal under the prospect rather than as one bounded line in a summary
 section, because the founder can draft two proposals in an afternoon and a single
